@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tuesday Mission</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5e6d3;
+            font-family: Arial, sans-serif;
+            color: #4b2e1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mission-card {
+            background: #fffaf3;
+            width: 80%;
+            max-width: 600px;
+            padding: 45px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(75, 46, 31, 0.2);
+        }
+
+        .coffee {
+            font-size: 60px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .mission {
+            background: #f5e6d3;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .photo-section {
+            margin: 25px 0;
+        }
+
+        input[type="file"] {
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            background: #8b5e3c;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6f472c;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 17px;
+        }
+
+        #backButton {
+            display: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mission-card">
+
+        <div class="coffee">☕</div>
+
+        <h1>Tuesday — Enjoy the View</h1>
+
+        <p>
+            Work hard, but don't forget to look up
+            and appreciate the world around you. 🌄
+        </p>
+
+        <div class="mission">
+
+            📚 Study for <strong>5+ hours</strong>
+
+        </div>
+
+        <div class="photo-section">
+
+            <strong>🌄 Mission 2: Capture a pretty view</strong>
+
+            <br>
+
+            <input type="file" id="photo" accept="image/*">
+
+        </div>
+
+        <br>
+
+        <button onclick="completeMission()">
+            ☕ Complete Tuesday
+        </button>
+
+        <p id="message"></p>
+
+        <button id="backButton"
+                onclick="window.location.href='map.html'">
+            🗺️ Back to Map
+        </button>
+
+    </div>
+
+    <script>
+
+        function completeMission() {
+
+            const photo = document.getElementById("photo");
+            const message = document.getElementById("message");
+
+            if (photo.files.length > 0) {
+
+                localStorage.setItem("tuesdayComplete", "true");
+
+                message.innerHTML =
+                    "🎉 Tuesday completed! What a beautiful view. ❤️";
+
+                document.getElementById("backButton").style.display =
+                    "inline-block";
+
+            } else {
+
+                message.innerHTML =
+                    "🌄 Don't forget to choose your pretty scenery photo!";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>

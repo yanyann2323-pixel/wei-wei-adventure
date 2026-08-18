@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Wei Wei's Coffee Adventure</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #f8ead9 0%,
+                    #fffaf3 100%
+                );
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            color: #4b2e1f;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           TITLE
+           ========================= */
+
+        h1 {
+            margin-top: 35px;
+            margin-bottom: 8px;
+
+            font-size: 40px;
+        }
+
+
+        .subtitle {
+            margin-bottom: 25px;
+
+            font-size: 18px;
+
+            color: #795548;
+        }
+
+
+        /* =========================
+           MAP
+           ========================= */
+
+        .adventure-map {
+
+            position: relative;
+
+            width: 90%;
+            max-width: 850px;
+
+            height: 1100px;
+
+            margin: 0 auto;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(255,255,255,0.7) 0,
+                    rgba(255,255,255,0) 25%
+                );
+
+            border-radius: 40px;
+        }
+
+
+        /* =========================
+           COFFEE STATIONS
+           ========================= */
+
+        .station {
+
+            position: absolute;
+
+            width: 165px;
+
+            padding: 20px 10px;
+
+            background: #fffaf3;
+
+            border: 3px solid #d7b899;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 8px 18px rgba(75, 46, 31, 0.15);
+
+            text-align: center;
+
+            transition:
+                transform 0.25s,
+                box-shadow 0.25s;
+
+            z-index: 2;
+        }
+
+
+        .station:hover {
+
+            transform: scale(1.08);
+
+            box-shadow:
+                0 12px 25px rgba(75, 46, 31, 0.25);
+        }
+
+
+        .coffee-icon {
+
+            font-size: 45px;
+        }
+
+
+        .day {
+
+            margin-top: 8px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+
+        .status {
+
+            margin-top: 8px;
+
+            font-size: 13px;
+
+            line-height: 1.4;
+        }
+
+
+        /* =========================
+           STATION POSITIONS
+           ========================= */
+
+        .monday {
+
+            top: 30px;
+            left: 8%;
+        }
+
+
+        .tuesday {
+
+            top: 150px;
+            right: 8%;
+        }
+
+
+        .wednesday {
+
+            top: 280px;
+            left: 8%;
+        }
+
+
+        .thursday {
+
+            top: 410px;
+            right: 8%;
+        }
+
+
+        .friday {
+
+            top: 540px;
+            left: 8%;
+        }
+
+
+        .saturday {
+
+            top: 670px;
+            right: 8%;
+        }
+
+
+        .sunday {
+
+            top: 790px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+        }
+
+
+        .sunday:hover {
+
+            transform:
+                translateX(-50%)
+                scale(1.08);
+        }
+
+
+        /* =========================
+           ADVENTURE ROUTE
+           ========================= */
+
+        .adventure-route {
+
+            position: absolute;
+
+            top: 20px;
+            left: 5%;
+
+            width: 90%;
+            height: 850px;
+
+            z-index: 1;
+
+            pointer-events: none;
+        }
+
+
+        /* =========================
+           REWARD
+           ========================= */
+
+        .reward-station {
+
+            position: absolute;
+
+            top: 980px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            width: 190px;
+
+            padding: 22px 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff8e8,
+                    #f9e4bd
+                );
+
+            border: 4px solid #c49a6c;
+
+            border-radius: 28px;
+
+            box-shadow:
+                0 10px 25px rgba(75, 46, 31, 0.2);
+
+            text-align: center;
+
+            transition:
+                transform 0.25s,
+                box-shadow 0.25s;
+
+            z-index: 2;
+
+            font-size: 16px;
+        }
+
+
+        .reward-station:hover {
+
+            transform:
+                translateX(-50%)
+                scale(1.08);
+
+            box-shadow:
+                0 15px 30px rgba(75, 46, 31, 0.3);
+        }
+
+
+        .reward-icon {
+
+            font-size: 65px;
+
+            margin-bottom: 5px;
+        }
+
+
+        /* =========================
+           STATION STATES
+           ========================= */
+
+        .station.locked {
+
+            opacity: 0.45;
+
+            filter: grayscale(35%);
+
+            transform: scale(0.94);
+
+            box-shadow:
+                0 5px 12px rgba(75, 46, 31, 0.08);
+
+            cursor: default;
+        }
+
+
+        .station.locked::after {
+
+            content: "🔒";
+
+            position: absolute;
+
+            top: -12px;
+            right: -10px;
+
+            font-size: 24px;
+
+            background: #fffaf3;
+
+            border-radius: 50%;
+
+            padding: 4px;
+        }
+
+
+        /* =========================
+           AVAILABLE STATION
+           ========================= */
+
+        .station.available {
+
+            animation:
+                stationGlow 1.8s infinite alternate;
+
+            cursor: pointer;
+        }
+
+
+        @keyframes stationGlow {
+
+            from {
+
+                box-shadow:
+                    0 8px 20px rgba(139, 94, 60, 0.20);
+            }
+
+            to {
+
+                box-shadow:
+                    0 8px 28px rgba(139, 94, 60, 0.45);
+            }
+        }
+
+
+        /* =========================
+           COMPLETED STATION
+           ========================= */
+
+        .station.completed {
+
+            background: #f3f8ef;
+
+            border-color: #9caf88;
+
+            box-shadow:
+                0 8px 20px rgba(100, 120, 80, 0.2);
+        }
+
+
+        .station.completed::after {
+
+            content: "✓";
+
+            position: absolute;
+
+            top: -12px;
+            right: -10px;
+
+            width: 30px;
+            height: 30px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            background: #8fa37b;
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           NEXT STATION
+           ========================= */
+
+        .station.next-station::before {
+
+            content: "NEXT ☕";
+
+            position: absolute;
+
+            top: -14px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            background: #8b5e3c;
+
+            color: white;
+
+            padding: 5px 14px;
+
+            border-radius: 15px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            z-index: 10;
+        }
+
+
+        /* =========================
+           REWARD UNLOCKED
+           ========================= */
+
+        .reward-station.unlocked {
+
+            background: #fff4d6;
+
+            border-color: #d39b45;
+
+            box-shadow:
+                0 0 25px rgba(211, 155, 69, 0.45);
+
+            animation:
+                rewardGlow 1.8s infinite alternate;
+
+            cursor: pointer;
+        }
+
+
+        @keyframes rewardGlow {
+
+            from {
+
+                transform:
+                    translateX(-50%)
+                    scale(1);
+            }
+
+            to {
+
+                transform:
+                    translateX(-50%)
+                    scale(1.05);
+            }
+        }
+
+
+        /* =========================
+           DECORATION
+           ========================= */
+
+        .adventure-map::before {
+
+            content: "☕     🌿     ✦     ☕";
+
+            position: absolute;
+
+            top: 20px;
+            left: 5%;
+
+            width: 90%;
+
+            font-size: 26px;
+
+            letter-spacing: 12px;
+
+            opacity: 0.75;
+
+            pointer-events: none;
+
+            z-index: 3;
+        }
+
+
+        /* =========================
+           RESET BUTTON
+           ========================= */
+
+        .reset-button {
+
+    position: fixed;
+
+    bottom: 15px;
+
+    right: 15px;
+
+    z-index: 100;
+
+    padding: 8px 18px;
+
+    background: #fffaf3;
+
+    color: #8b6b55;
+
+    border: 1px solid #c9aa91;
+
+    border-radius: 20px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    opacity: 0.75;
+
+    box-shadow:
+        0 3px 10px rgba(75, 46, 31, 0.12);
+
+    transition: 0.2s;
+}
+
+
+.reset-button:hover {
+
+    opacity: 1;
+
+    background: #f5e8da;
+}
+
+        .reset-button:hover {
+
+            opacity: 1;
+
+            background: #f5e8da;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <h1>☕ Wei Wei's Coffee Adventure</h1>
+
+
+    <p class="subtitle">
+
+        Seven little stations.
+        One special surprise. ❤️
+
+    </p>
+
+
+    <div class="adventure-map">
+
+
+        <!-- ROUTE -->
+
+        <svg
+            class="adventure-route"
+            viewBox="0 0 800 850"
+            preserveAspectRatio="none"
+        >
+
+            <path
+                d="
+                    M 130 70
+                    C 130 110, 670 110, 670 180
+                    C 670 250, 130 250, 130 320
+                    C 130 390, 670 390, 670 460
+                    C 670 530, 130 530, 130 600
+                    C 130 670, 670 670, 670 740
+                    C 670 790, 400 820, 400 850
+                "
+
+                fill="none"
+
+                stroke="#b88962"
+
+                stroke-width="5"
+
+                stroke-dasharray="10 12"
+
+                stroke-linecap="round"
+            >
+
+            </path>
+
+        </svg>
+
+
+        <!-- MONDAY -->
+
+        <div
+            class="station monday"
+            id="mondayStation"
+        >
+
+            <div class="coffee-icon">
+                ☕
+            </div>
+
+            <div class="checkpoint">
+                ☕ CHECKPOINT 01
+            </div>
+
+            <div class="day">
+                MONDAY
+            </div>
+
+            <div
+                class="status"
+                id="mondayStatus"
+            >
+                🔒 Not started
+            </div>
+
+        </div>
+
+
+        <!-- TUESDAY -->
+
+        <div
+            class="station tuesday"
+            id="tuesdayStation"
+        >
+
+            <div class="coffee-icon">
+                ☕
+            </div>
+
+            <div class="checkpoint">
+                ☕ CHECKPOINT 02
+            </div>
+
+            <div class="day">
+                TUESDAY
+            </div>
+
+            <div
+                class="status"
+                id="tuesdayStatus"
+            >
+                🔒 Locked
+            </div>
+
+        </div>
+
+
+        <!-- WEDNESDAY -->
+
+        <div
+            class="station wednesday"
+            id="wednesdayStation"
+        >
+
+            <div class="coffee-icon">
+                ☕
+            </div>
+
+            <div class="checkpoint">
+                ☕ CHECKPOINT 03
+            </div>
+
+            <div class="day">
+                WEDNESDAY
+            </div>
+
+            <div
+                class="status"
+                id="wednesdayStatus"
+            >
+                🔒 Locked
+            </div>
+
+        </div>
+
+
+        <!-- THURSDAY -->
+
+        <div
+            class="station thursday"
+            id="thursdayStation"
+        >
+
+            <div class="coffee-icon">
+                ☕
+            </div>
+
+            <div class="checkpoint">
+                ☕ CHECKPOINT 04
+            </div>
+
+            <div class="day">
+                THURSDAY
+            </div>
+
+            <div
+                class="status"
+                id="thursdayStatus"
+            >
+                🔒 Locked
+            </div>
+
+        </div>
+
+
+        <!-- FRIDAY -->
+
+        <div
+            class="station friday"
+            id="fridayStation"
+        >
+
+            <div class="coffee-icon">
+                ☕
+            </div>
+
+            <div class="checkpoint">
+                ☕ CHECKPOINT 05
+            </div>
+
+            <div class="day">
+                FRIDAY
+            </div>
+
+            <div
+                class="status"
+                id="fridayStatus"
+            >
+                🔒 Locked
+            </div>
+
+        </div>
+
+
+        <!-- SATURDAY -->
+
+        <div
+            class="station saturday"
+            id="saturdayStation"
+        >
+
+            <div class="coffee-icon">
+                ☕
+            </div>
+
+            <div class="checkpoint">
+                ☕ CHECKPOINT 06
+            </div>
+
+            <div class="day">
+                SATURDAY
+            </div>
+
+            <div
+                class="status"
+                id="saturdayStatus"
+            >
+                🔒 Locked
+            </div>
+
+        </div>
+
+
+        <!-- SUNDAY -->
+
+        <div
+            class="station sunday"
+            id="sundayStation"
+        >
+
+            <div class="coffee-icon">
+                ☕
+            </div>
+
+            <div class="checkpoint">
+                ☕ CHECKPOINT 07
+            </div>
+
+            <div class="day">
+                SUNDAY
+            </div>
+
+            <div
+                class="status"
+                id="sundayStatus"
+            >
+                🔒 Locked
+            </div>
+
+        </div>
+
+
+        <!-- REWARD -->
+
+        <div
+            class="reward-station"
+            id="rewardStation"
+        >
+
+            <div class="reward-icon">
+                🎁
+            </div>
+
+            <div class="day">
+                SURPRISE
+            </div>
+
+            <div
+                class="status"
+                id="rewardStatus"
+            >
+                🔒 Complete the whole adventure first
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- RESET BUTTON -->
+
+    <button
+    id="resetButton"
+    class="reset-button"
+>
+    🔄 Reset Adventure
+</button>
+
+    <script>
+
+
+        // =========================
+        // GET STATIONS
+        // =========================
+
+        const monday =
+            document.getElementById("mondayStation");
+
+        const tuesday =
+            document.getElementById("tuesdayStation");
+
+        const wednesday =
+            document.getElementById("wednesdayStation");
+
+        const thursday =
+            document.getElementById("thursdayStation");
+
+        const friday =
+            document.getElementById("fridayStation");
+
+        const saturday =
+            document.getElementById("saturdayStation");
+
+        const sunday =
+            document.getElementById("sundayStation");
+
+
+        // =========================
+        // GET STATUS TEXT
+        // =========================
+
+        const mondayStatus =
+            document.getElementById("mondayStatus");
+
+        const tuesdayStatus =
+            document.getElementById("tuesdayStatus");
+
+        const wednesdayStatus =
+            document.getElementById("wednesdayStatus");
+
+        const thursdayStatus =
+            document.getElementById("thursdayStatus");
+
+        const fridayStatus =
+            document.getElementById("fridayStatus");
+
+        const saturdayStatus =
+            document.getElementById("saturdayStatus");
+
+        const sundayStatus =
+            document.getElementById("sundayStatus");
+
+
+        // =========================
+        // ALL STATIONS
+        // =========================
+
+        const stations = [
+            monday,
+            tuesday,
+            wednesday,
+            thursday,
+            friday,
+            saturday,
+            sunday
+        ];
+
+
+        // =========================
+        // LOCK EVERYTHING FIRST
+        // =========================
+
+        stations.forEach(function(station) {
+
+            station.classList.remove(
+                "available",
+                "completed",
+                "next-station"
+            );
+
+            station.classList.add("locked");
+
+            station.style.cursor = "default";
+
+        });
+
+
+        // =========================
+        // MONDAY
+        // =========================
+
+        if (
+            localStorage.getItem("mondayComplete")
+            === "true"
+        ) {
+
+            monday.classList.remove("locked");
+
+            monday.classList.add("completed");
+
+            mondayStatus.innerHTML =
+                "✅ Completed!";
+
+
+        } else {
+
+            monday.classList.remove("locked");
+
+            monday.classList.add(
+                "available",
+                "next-station"
+            );
+
+            mondayStatus.innerHTML =
+                "☕ Start here!";
+
+
+            monday.onclick = function() {
+
+                window.location.href =
+                    "monday.html";
+
+            };
+
+        }
+
+
+        // =========================
+        // TUESDAY
+        // =========================
+
+        if (
+            localStorage.getItem("mondayComplete")
+            === "true"
+        ) {
+
+            if (
+                localStorage.getItem("tuesdayComplete")
+                === "true"
+            ) {
+
+                tuesday.classList.remove("locked");
+
+                tuesday.classList.add("completed");
+
+                tuesdayStatus.innerHTML =
+                    "✅ Completed!";
+
+
+            } else {
+
+                tuesday.classList.remove("locked");
+
+                tuesday.classList.add(
+                    "available",
+                    "next-station"
+                );
+
+                tuesdayStatus.innerHTML =
+                    "☕ Ready to go!";
+
+
+                tuesday.onclick = function() {
+
+                    window.location.href =
+                        "tuesday.html";
+
+                };
+
+            }
+
+        }
+
+
+        // =========================
+        // WEDNESDAY
+        // =========================
+
+        if (
+            localStorage.getItem("tuesdayComplete")
+            === "true"
+        ) {
+
+            if (
+                localStorage.getItem("wednesdayComplete")
+                === "true"
+            ) {
+
+                wednesday.classList.remove("locked");
+
+                wednesday.classList.add("completed");
+
+                wednesdayStatus.innerHTML =
+                    "✅ Completed!";
+
+
+            } else {
+
+                wednesday.classList.remove("locked");
+
+                wednesday.classList.add(
+                    "available",
+                    "next-station"
+                );
+
+                wednesdayStatus.innerHTML =
+                    "☕ Ready to go!";
+
+
+                wednesday.onclick = function() {
+
+                    window.location.href =
+                        "wednesday.html";
+
+                };
+
+            }
+
+        }
+
+
+        // =========================
+        // THURSDAY
+        // =========================
+
+        if (
+            localStorage.getItem("wednesdayComplete")
+            === "true"
+        ) {
+
+            if (
+                localStorage.getItem("thursdayComplete")
+                === "true"
+            ) {
+
+                thursday.classList.remove("locked");
+
+                thursday.classList.add("completed");
+
+                thursdayStatus.innerHTML =
+                    "✅ Completed!";
+
+
+            } else {
+
+                thursday.classList.remove("locked");
+
+                thursday.classList.add(
+                    "available",
+                    "next-station"
+                );
+
+                thursdayStatus.innerHTML =
+                    "☕ Ready to go!";
+
+
+                thursday.onclick = function() {
+
+                    window.location.href =
+                        "thursday.html";
+
+                };
+
+            }
+
+        }
+
+
+        // =========================
+        // FRIDAY
+        // =========================
+
+        if (
+            localStorage.getItem("thursdayComplete")
+            === "true"
+        ) {
+
+            if (
+                localStorage.getItem("fridayComplete")
+                === "true"
+            ) {
+
+                friday.classList.remove("locked");
+
+                friday.classList.add("completed");
+
+                fridayStatus.innerHTML =
+                    "✅ Completed!";
+
+
+            } else {
+
+                friday.classList.remove("locked");
+
+                friday.classList.add(
+                    "available",
+                    "next-station"
+                );
+
+                fridayStatus.innerHTML =
+                    "☕ Ready to go!";
+
+
+                friday.onclick = function() {
+
+                    window.location.href =
+                        "friday.html";
+
+                };
+
+            }
+
+        }
+
+
+        // =========================
+        // SATURDAY
+        // =========================
+
+        if (
+            localStorage.getItem("fridayComplete")
+            === "true"
+        ) {
+
+            if (
+                localStorage.getItem("saturdayComplete")
+                === "true"
+            ) {
+
+                saturday.classList.remove("locked");
+
+                saturday.classList.add("completed");
+
+                saturdayStatus.innerHTML =
+                    "✅ Completed!";
+
+
+            } else {
+
+                saturday.classList.remove("locked");
+
+                saturday.classList.add(
+                    "available",
+                    "next-station"
+                );
+
+                saturdayStatus.innerHTML =
+                    "☕ Ready to go!";
+
+
+                saturday.onclick = function() {
+
+                    window.location.href =
+                        "saturday.html";
+
+                };
+
+            }
+
+        }
+
+
+        // =========================
+        // SUNDAY
+        // =========================
+
+        if (
+            localStorage.getItem("saturdayComplete")
+            === "true"
+        ) {
+
+            if (
+                localStorage.getItem("sundayComplete")
+                === "true"
+            ) {
+
+                sunday.classList.remove("locked");
+
+                sunday.classList.add("completed");
+
+                sundayStatus.innerHTML =
+                    "✅ Completed!";
+
+
+            } else {
+
+                sunday.classList.remove("locked");
+
+                sunday.classList.add(
+                    "available",
+                    "next-station"
+                );
+
+                sundayStatus.innerHTML =
+                    "☕ Ready to go!";
+
+
+                sunday.onclick = function() {
+
+                    window.location.href =
+                        "sunday.html";
+
+                };
+
+            }
+
+        }
+
+
+        // =========================
+        // REWARD
+        // =========================
+
+        const reward =
+            document.getElementById("rewardStation");
+
+
+        const allCompleted =
+            localStorage.getItem("mondayComplete") === "true" &&
+            localStorage.getItem("tuesdayComplete") === "true" &&
+            localStorage.getItem("wednesdayComplete") === "true" &&
+            localStorage.getItem("thursdayComplete") === "true" &&
+            localStorage.getItem("fridayComplete") === "true" &&
+            localStorage.getItem("saturdayComplete") === "true" &&
+            localStorage.getItem("sundayComplete") === "true";
+
+
+        if (allCompleted) {
+
+            reward.classList.add("unlocked");
+
+            reward.style.cursor = "pointer";
+
+            document.getElementById("rewardStatus").innerHTML =
+                "✨ REWARD UNLOCKED!";
+
+
+            reward.onclick = function() {
+
+                window.location.href =
+                    "reward.html";
+
+            };
+
+        }
+
+
+        // =========================
+        // RESET ADVENTURE
+        // =========================
+
+        document.getElementById("resetButton").onclick =
+            function() {
+
+                const confirmReset = confirm(
+                    "Reset the adventure and start again from Monday?"
+                );
+
+
+                if (confirmReset) {
+
+                    localStorage.removeItem(
+                        "mondayComplete"
+                    );
+
+                    localStorage.removeItem(
+                        "tuesdayComplete"
+                    );
+
+                    localStorage.removeItem(
+                        "wednesdayComplete"
+                    );
+
+                    localStorage.removeItem(
+                        "thursdayComplete"
+                    );
+
+                    localStorage.removeItem(
+                        "fridayComplete"
+                    );
+
+                    localStorage.removeItem(
+                        "saturdayComplete"
+                    );
+
+                    localStorage.removeItem(
+                        "sundayComplete"
+                    );
+
+
+                    window.location.reload();
+
+                }
+
+            };
+
+
+    </script>
+
+</body>
+
+</html>

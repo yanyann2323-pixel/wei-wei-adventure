@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Wei Wei's Surprise</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5e6d3;
+            font-family: Arial, sans-serif;
+            color: #4b2e1f;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .reward-card {
+            background: #fffaf3;
+
+            width: 80%;
+            max-width: 650px;
+
+            padding: 50px 30px;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 15px 35px rgba(75, 46, 31, 0.25);
+        }
+
+        .coffee {
+            font-size: 60px;
+        }
+
+        h1 {
+            font-size: 36px;
+        }
+
+        .message {
+            font-size: 19px;
+            line-height: 1.7;
+            margin: 25px 0;
+        }
+
+        #openButton {
+            padding: 16px 35px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: #8b5e3c;
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        #openButton:hover {
+            background: #6f472c;
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .gift {
+            font-size: 90px;
+        }
+
+        .reward-name {
+            font-size: 32px;
+            font-weight: bold;
+
+            margin-top: 15px;
+        }
+
+        .love-message {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        #backButton {
+            margin-top: 25px;
+
+            padding: 12px 25px;
+
+            border: none;
+            border-radius: 25px;
+
+            background: #c9a27e;
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="reward-card">
+
+        <div class="coffee">
+            ☕
+        </div>
+
+
+        <h1>
+            You Did It! 🎉
+        </h1>
+
+
+        <div class="message">
+
+            You studied hard,
+            took care of yourself,
+            and made it through
+            your entire coffee adventure. ❤️
+
+            <br><br>
+
+            I'm really proud of you.
+
+            <br>
+
+            Now... there's a little surprise
+            waiting for you. 👀
+
+        </div>
+
+
+        <button
+            id="openButton"
+            onclick="openSurprise()">
+
+            🎁 Open Your Surprise
+
+        </button>
+
+
+        <div id="surprise">
+
+            <div class="gift">
+                🎁
+            </div>
+
+
+            <div class="reward-name">
+
+                磨豆机 ☕
+
+            </div>
+
+
+            <div class="love-message">
+
+                Congratulations, Wei Wei! ❤️
+
+                <br><br>
+
+                You worked hard this week,
+                and you deserve this little reward.
+
+                <br><br>
+
+                Keep studying hard,
+                but don't forget to rest,
+                enjoy the little things,
+                and love yourself too. 🌷
+
+            </div>
+
+
+            <button
+                id="backButton"
+                onclick="window.location.href='map.html'">
+
+                🗺️ Back to Adventure
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function openSurprise() {
+
+            document.getElementById(
+                "surprise"
+            ).style.display = "block";
+
+
+            document.getElementById(
+                "openButton"
+            ).style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

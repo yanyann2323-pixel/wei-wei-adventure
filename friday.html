@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Friday Mission</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5e6d3;
+            font-family: Arial, sans-serif;
+            color: #4b2e1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mission-card {
+            background: #fffaf3;
+            width: 80%;
+            max-width: 650px;
+            padding: 45px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(75, 46, 31, 0.2);
+        }
+
+        .coffee {
+            font-size: 60px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .mission {
+            background: #f5e6d3;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .self-thanks {
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .thank-box {
+            background: #fff;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 15px;
+            border: 1px solid #dcc5aa;
+        }
+
+        textarea {
+            width: 90%;
+            height: 70px;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #c8a98a;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            resize: none;
+        }
+
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            background: #8b5e3c;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #6f472c;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 17px;
+        }
+
+        #backButton {
+            display: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="mission-card">
+
+        <div class="coffee">☕</div>
+
+        <h1>Friday — Thank Yourself</h1>
+
+        <p>
+            You have made it through another week.
+            Don't forget to appreciate yourself too. ❤️
+        </p>
+
+
+        <div class="mission">
+
+            📚 Study for <strong>4+ hours</strong>
+
+        </div>
+
+
+        <div class="self-thanks">
+
+            <strong>
+                ❤️ What do you want to thank yourself for?
+            </strong>
+
+            <p>
+                Think of at least 2 things you did,
+                handled, or tried your best at.
+            </p>
+
+
+            <div class="thank-box">
+
+                <strong>1. I want to thank myself for...</strong>
+
+                <br>
+
+                <textarea
+                    id="thank1"
+                    placeholder="I want to thank myself for...">
+                </textarea>
+
+            </div>
+
+
+            <div class="thank-box">
+
+                <strong>2. I want to thank myself for...</strong>
+
+                <br>
+
+                <textarea
+                    id="thank2"
+                    placeholder="I want to thank myself for...">
+                </textarea>
+
+            </div>
+
+        </div>
+
+
+        <button onclick="completeMission()">
+
+            ☕ Complete Friday
+
+        </button>
+
+
+        <p id="message"></p>
+
+
+        <button
+            id="backButton"
+            onclick="window.location.href='map.html'">
+
+            🗺️ Back to Map
+
+        </button>
+
+    </div>
+
+
+    <script>
+
+        function completeMission() {
+
+            const thank1 =
+                document.getElementById("thank1");
+
+            const thank2 =
+                document.getElementById("thank2");
+
+            const message =
+                document.getElementById("message");
+
+
+            if (
+                thank1.value.trim() !== "" &&
+                thank2.value.trim() !== ""
+            ) {
+
+                localStorage.setItem(
+                    "fridayComplete",
+                    "true"
+                );
+
+
+                message.innerHTML =
+                    "🎉 Friday completed! You deserve to be proud of yourself. ❤️";
+
+
+                document.getElementById(
+                    "backButton"
+                ).style.display = "inline-block";
+
+
+            } else {
+
+                message.innerHTML =
+                    "❤️ Write at least 2 things you want to thank yourself for.";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

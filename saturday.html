@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Saturday Mission</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5e6d3;
+            font-family: Arial, sans-serif;
+            color: #4b2e1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mission-card {
+            background: #fffaf3;
+            width: 80%;
+            max-width: 650px;
+            padding: 45px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(75, 46, 31, 0.2);
+        }
+
+        .coffee {
+            font-size: 60px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .mission {
+            background: #f5e6d3;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .affirmation {
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .mirror {
+            font-size: 65px;
+            margin: 15px;
+        }
+
+        .check-section {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            background: #8b5e3c;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #6f472c;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 17px;
+        }
+
+        #backButton {
+            display: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="mission-card">
+
+        <div class="coffee">☕</div>
+
+        <h1>Saturday — Mirror of Love</h1>
+
+        <p>
+            Today, remember to appreciate the person
+            who has been with you through everything — yourself. ❤️
+        </p>
+
+
+        <div class="mission">
+
+            📚 Study for <strong>4+ hours</strong>
+
+        </div>
+
+
+        <div class="mirror">
+            🪞
+        </div>
+
+
+        <div class="affirmation">
+
+            <strong>
+                Look at yourself in the mirror and say:
+            </strong>
+
+            <br><br>
+
+            ✨ "I am very handsome." ✨
+
+            <br>
+
+            ❤️ "I love Wei."
+
+        </div>
+
+
+        <div class="check-section">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="affirmationCheck">
+
+                I said both things out loud. ❤️
+
+            </label>
+
+        </div>
+
+
+        <button onclick="completeMission()">
+
+            ☕ Complete Saturday
+
+        </button>
+
+
+        <p id="message"></p>
+
+
+        <button
+            id="backButton"
+            onclick="window.location.href='map.html'">
+
+            🗺️ Back to Map
+
+        </button>
+
+    </div>
+
+
+    <script>
+
+        function completeMission() {
+
+            const affirmation =
+                document.getElementById("affirmationCheck");
+
+            const message =
+                document.getElementById("message");
+
+
+            if (affirmation.checked) {
+
+                localStorage.setItem(
+                    "saturdayComplete",
+                    "true"
+                );
+
+
+                message.innerHTML =
+                    "🎉 Saturday completed! Remember — you are handsome and loved. ❤️";
+
+
+                document.getElementById(
+                    "backButton"
+                ).style.display = "inline-block";
+
+
+            } else {
+
+                message.innerHTML =
+                    "🪞 Go look at that handsome face and say both things first! ❤️";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

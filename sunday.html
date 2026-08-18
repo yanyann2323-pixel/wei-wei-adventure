@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Sunday Mission</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5e6d3;
+            font-family: Arial, sans-serif;
+            color: #4b2e1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mission-card {
+            background: #fffaf3;
+            width: 80%;
+            max-width: 650px;
+            padding: 45px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(75, 46, 31, 0.2);
+        }
+
+        .coffee {
+            font-size: 60px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .mission {
+            background: #f5e6d3;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .relax-section {
+            margin: 25px 0;
+        }
+
+        textarea {
+            width: 90%;
+            height: 70px;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #c8a98a;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            resize: none;
+        }
+
+        .photo-section {
+            margin: 25px 0;
+        }
+
+        input[type="file"] {
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            background: #8b5e3c;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #6f472c;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 17px;
+        }
+
+        #backButton {
+            display: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="mission-card">
+
+        <div class="coffee">☕</div>
+
+        <h1>Sunday — Slow Down & Breathe</h1>
+
+        <p>
+            You've made it through the week.
+            Take some time to slow down and enjoy the little things. 🌅
+        </p>
+
+
+        <div class="mission">
+
+            📚 Study for <strong>5+ hours</strong>
+
+        </div>
+
+
+        <div class="relax-section">
+
+            <strong>
+                🧘 Do one activity that helps you relax
+            </strong>
+
+            <br>
+
+            <p>
+                What did you do?
+            </p>
+
+            <textarea
+                id="relaxActivity"
+                placeholder="e.g. took a walk, listened to music, had a coffee...">
+            </textarea>
+
+        </div>
+
+
+        <div class="photo-section">
+
+            <strong>
+                🌅 Capture one beautiful scenery
+            </strong>
+
+            <br>
+
+            <input
+                type="file"
+                id="photo"
+                accept="image/*">
+
+        </div>
+
+
+        <button onclick="completeMission()">
+
+            ☕ Complete Sunday
+
+        </button>
+
+
+        <p id="message"></p>
+
+
+        <button
+            id="backButton"
+            onclick="window.location.href='map.html'">
+
+            🗺️ Back to Map
+
+        </button>
+
+    </div>
+
+
+    <script>
+
+        function completeMission() {
+
+            const relax =
+                document.getElementById("relaxActivity");
+
+            const photo =
+                document.getElementById("photo");
+
+            const message =
+                document.getElementById("message");
+
+
+            if (
+                relax.value.trim() !== "" &&
+                photo.files.length > 0
+            ) {
+
+                localStorage.setItem(
+                    "sundayComplete",
+                    "true"
+                );
+
+
+                message.innerHTML =
+                    "🎉 Sunday completed! You made it through the whole adventure. ❤️";
+
+
+                document.getElementById(
+                    "backButton"
+                ).style.display = "inline-block";
+
+
+            } else {
+
+                message.innerHTML =
+                    "🌅 Complete both the relaxation activity and scenery photo first!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

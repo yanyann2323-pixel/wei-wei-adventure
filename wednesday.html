@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Wednesday Mission</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5e6d3;
+            font-family: Arial, sans-serif;
+            color: #4b2e1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mission-card {
+            background: #fffaf3;
+            width: 80%;
+            max-width: 600px;
+            padding: 45px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(75, 46, 31, 0.2);
+        }
+
+        .coffee {
+            font-size: 60px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .mission {
+            background: #f5e6d3;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .enjoy-section {
+            margin: 25px 0;
+        }
+
+        textarea {
+            width: 90%;
+            height: 80px;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #c8a98a;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            resize: none;
+        }
+
+        .check-section {
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            background: #8b5e3c;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6f472c;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 17px;
+        }
+
+        #backButton {
+            display: none;
+            margin-top: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="mission-card">
+
+        <div class="coffee">☕</div>
+
+        <h1>Wednesday — Enjoy Yourself</h1>
+
+        <p>
+            Studying hard is important,
+            but so is giving yourself a little time to enjoy life. 🌿
+        </p>
+
+
+        <div class="mission">
+
+            📚 Study for <strong>5+ hours</strong>
+
+        </div>
+
+
+        <div class="enjoy-section">
+
+            <strong>🌿 What did you do for yourself today?</strong>
+
+            <br>
+
+            <textarea
+                id="enjoyActivity"
+                placeholder="Tell me what you enjoyed today...">
+            </textarea>
+
+
+            <div class="check-section">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="tenMinuteCheck">
+
+                    I did this for at least <strong>20 minutes</strong> ☕
+                    
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <button onclick="completeMission()">
+
+            ☕ Complete Wednesday
+
+        </button>
+
+
+        <p id="message"></p>
+
+
+        <button
+            id="backButton"
+            onclick="window.location.href='map.html'">
+
+            🗺️ Back to Map
+
+        </button>
+
+    </div>
+
+
+    <script>
+
+        function completeMission() {
+
+            const activity =
+                document.getElementById("enjoyActivity");
+
+            const tenMinutes =
+                document.getElementById("tenMinuteCheck");
+
+            const message =
+                document.getElementById("message");
+
+
+            if (
+                activity.value.trim() !== "" &&
+                tenMinutes.checked
+            ) {
+
+                localStorage.setItem(
+                    "wednesdayComplete",
+                    "true"
+                );
+
+                window.location.href = "map.html";
+
+                message.innerHTML =
+                    "🎉 Wednesday completed! You made some time for yourself. ❤️";
+
+
+                document.getElementById(
+                    "backButton"
+                ).style.display = "inline-block";
+
+
+            } else {
+
+                message.innerHTML =
+                    "🌿 Tell me what you enjoyed and make sure you spent at least 20 minutes on it!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

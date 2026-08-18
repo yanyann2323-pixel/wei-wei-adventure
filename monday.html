@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monday Mission</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5e6d3;
+            font-family: Arial, sans-serif;
+            color: #4b2e1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mission-card {
+            background: #fffaf3;
+            width: 80%;
+            max-width: 600px;
+            padding: 45px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(75, 46, 31, 0.2);
+        }
+
+        .coffee {
+            font-size: 60px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .mission {
+            background: #f5e6d3;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            background: #8b5e3c;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6f472c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mission-card">
+
+        <div class="coffee">☕</div>
+
+        <h1>Monday — Start Your Brew</h1>
+
+        <p>
+            A new week begins. Take care of your mind
+            while working hard. ❤️
+        </p>
+
+        <div class="mission">
+
+            📚 Study for <strong>5+ hours</strong><br>
+
+            🧘 Meditate for <strong>5 minutes</strong>
+
+        </div>
+
+        <div class="checklist">
+
+    <label>
+        <input type="checkbox" id="studyCheck">
+        📚 I studied for 5+ hours
+    </label>
+
+    <br><br>
+
+    <label>
+        <input type="checkbox" id="meditationCheck">
+        🧘 I meditated for 5 minutes
+    </label>
+
+</div>
+
+<br>
+
+<button onclick="completeMission()">☕ Complete Monday</button>
+
+<p id="message"></p>
+
+<button id="backButton"
+        onclick="window.location.href='map.html'"
+        style="display: none;">
+    🗺️ Back to Map
+</button>
+
+<script>
+    function completeMission() {
+
+        const study = document.getElementById("studyCheck");
+        const meditation = document.getElementById("meditationCheck");
+        const message = document.getElementById("message");
+
+        if (study.checked && meditation.checked) {
+
+    localStorage.setItem("mondayComplete", "true");
+
+    message.innerHTML =
+        "🎉 Monday completed! You did well today. ❤️";
+
+    document.getElementById("backButton").style.display = "inline-block";
+
+        } else {
+
+            message.innerHTML =
+                "☕ Complete both missions first!";
+
+        }
+    }
+</script>
+
+    </div>
+
+</body>
+</html>
